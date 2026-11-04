@@ -586,8 +586,9 @@ static void garray_arrayviewlist_new(t_garray *x)
     }
     x->x_listviewing = 1;
 
+        /* use scalar as key to avoid clash with properties */
     pdgui_stub_vnew(&x->x_gobj.g_pd,
-        "pdtk_array_listview_new", x,
+        "pdtk_array_listview_new", x->x_scalar,
         "si",
         x->x_realname->s_name, 0);
 

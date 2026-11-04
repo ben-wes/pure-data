@@ -113,6 +113,10 @@ proc ::dialog_array::pdtk_array_listview_fillpage {arrayName} {
 }
 
 proc ::dialog_array::pdtk_array_listview_new {id arrayName page} {
+    # close the old window first to avoid orphaned windows
+    if {[info exists ::dialog_array::listview_id($arrayName)]} {
+        pdtk_array_listview_closeWindow $arrayName
+    }
     set ::dialog_array::listview_page($arrayName) $page
     set ::dialog_array::listview_id($arrayName) $id
     set windowName [listview_windowname ${arrayName}]
